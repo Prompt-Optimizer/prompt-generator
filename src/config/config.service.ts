@@ -10,6 +10,29 @@ export class ConfigService {
     return this.env.PORT;
   }
 
+  get ai() {
+    return {
+      openai: {
+        apiKey: this.env.OPENAI_API_KEY,
+        model: this.env.OPENAI_MODEL,
+      },
+      anthropic: {
+        apiKey: this.env.ANTHROPIC_API_KEY,
+        model: this.env.ANTHROPIC_MODEL,
+      },
+      gemini: {
+        apiKey: this.env.GEMINI_API_KEY,
+        model: this.env.GEMINI_MODEL,
+      },
+    };
+  }
+
+  get generation() {
+    return {
+      maxRetries: this.env.GENERATION_MAX_RETRIES,
+    };
+  }
+
   get rmq() {
     return {
       promptGeneration: {
