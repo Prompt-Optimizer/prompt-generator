@@ -27,6 +27,12 @@ export class ConfigService {
     };
   }
 
+  get generation() {
+    return {
+      maxRetries: this.env.GENERATION_MAX_RETRIES,
+    };
+  }
+
   get rmq() {
     return {
       promptGeneration: {

@@ -17,6 +17,9 @@ export const envSchema = z.object({
   GEMINI_API_KEY: z.string(),
   GEMINI_MODEL: z.string(),
 
+  // Generation
+  GENERATION_MAX_RETRIES: z.coerce.number().int().min(0).default(3),
+
   // This service's exchange
   RMQ_PROMPT_GENERATION_URL: z.url(),
   RMQ_PROMPT_GENERATION_EXCHANGE_NAME: z.string(),
