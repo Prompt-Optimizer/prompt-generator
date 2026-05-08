@@ -36,14 +36,22 @@ export class AnthropicClient implements AiProviderClient {
     const textBlock = response.content.find((block) => block.type === 'text');
     const content = textBlock?.text ?? '[]';
 
+    const cachedInputTokens = (response.usage as { cache_read_input_tokens?: number }).cache_read_input_tokens ?? 0;
+
     return {
       generatedPrompts: this.parsePrompts(content),
       model: response.model,
       tokenUsage: {
         input: response.usage.input_tokens,
         output: response.usage.output_tokens,
+        cachedInput: cachedInputTokens,
       },
-      cost: this.costService.calculateCost(response.model, response.usage.input_tokens, response.usage.output_tokens),
+      cost: this.costService.calculateCost({
+        model: response.model,
+        inputTokens: response.usage.input_tokens,
+        cachedInputTokens,
+        outputTokens: response.usage.output_tokens,
+      }),
       executionTimeMs,
     };
   }

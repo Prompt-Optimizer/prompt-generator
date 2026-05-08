@@ -28,13 +28,14 @@ export class FilePricingRepository implements PricingRepository, OnModuleInit {
       .filter((line) => line && !line.startsWith('#'));
 
     for (const line of lines) {
-      const [model, inputCost, outputCost] = line.split('|').map((s) => s.trim());
+      const [model, inputCost, cachedCost, outputCost] = line.split('|').map((s) => s.trim());
 
-      if (!model || !inputCost || !outputCost) continue;
+      if (!model || !inputCost || !cachedCost || !outputCost) continue;
 
       this.pricingMap.set(model, {
         model,
         inputCostPer1M: parseFloat(inputCost),
+        cachedInputCostPer1M: parseFloat(cachedCost),
         outputCostPer1M: parseFloat(outputCost),
       });
     }

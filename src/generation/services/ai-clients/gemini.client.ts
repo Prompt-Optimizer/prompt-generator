@@ -38,13 +38,14 @@ export class GeminiClient implements AiProviderClient {
     const content = response.text();
     const usage = response.usageMetadata;
     const inputTokens = usage?.promptTokenCount ?? 0;
+    const cachedInputTokens = usage?.cachedContentTokenCount ?? 0;
     const outputTokens = usage?.candidatesTokenCount ?? 0;
 
     return {
       generatedPrompts: this.parsePrompts(content),
       model: this.model,
-      tokenUsage: { input: inputTokens, output: outputTokens },
-      cost: this.costService.calculateCost(this.model, inputTokens, outputTokens),
+      tokenUsage: { input: inputTokens, output: outputTokens, cachedInput: cachedInputTokens },
+      cost: this.costService.calculateCost({ model: this.model, inputTokens, cachedInputTokens, outputTokens }),
       executionTimeMs,
     };
   }
