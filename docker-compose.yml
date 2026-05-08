@@ -9,6 +9,7 @@ services:
     command: npm run start:debug
     volumes:
       - ./:/usr/src/app
+      - ./model-costs.txt:/usr/src/app/model-costs.txt:ro
     networks:
       - optimization_network
 

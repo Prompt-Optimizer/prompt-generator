@@ -1,9 +1,10 @@
 import * as fs from 'fs';
-import * as path from 'path';
 
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 
 import type { ModelPricing, PricingRepository } from '../../services/cost/interfaces';
+
+const MODEL_COSTS_PATH = './model-costs.txt';
 
 @Injectable()
 export class FilePricingRepository implements PricingRepository, OnModuleInit {
@@ -15,11 +16,15 @@ export class FilePricingRepository implements PricingRepository, OnModuleInit {
   }
 
   get(model: string): ModelPricing | undefined {
-    return this.pricingMap.get(model);
+    return this.pricingMap.get(model) ?? this.pricingMap.get(this.stripDateSuffix(model));
+  }
+
+  private stripDateSuffix(model: string): string {
+    return model.replace(/-\d{4}-\d{2}-\d{2}$/, '');
   }
 
   private load(): void {
-    const filePath = path.join(__dirname, 'model-costs.txt');
+    const filePath = MODEL_COSTS_PATH;
     const content = fs.readFileSync(filePath, 'utf-8');
 
     const lines = content
@@ -40,6 +45,6 @@ export class FilePricingRepository implements PricingRepository, OnModuleInit {
       });
     }
 
-    this.logger.log(`Loaded pricing for ${this.pricingMap.size} models from file`);
+    this.logger.log(`Loaded pricing for ${this.pricingMap.size} models from ${filePath}`);
   }
 }
