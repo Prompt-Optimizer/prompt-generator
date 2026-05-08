@@ -27,7 +27,7 @@
     "@nestjs/core": "^11.0.1",
     "@nestjs/microservices": "^11.1.19",
     "@nestjs/platform-express": "^11.0.1",
-    "@prompt-optimizer/common-lib": "0.0.2",
+    "@prompt-optimizer/common-lib": "^0.0.2",
     "amqp-connection-manager": "^5.0.0",
     "amqplib": "^1.0.7",
     "openai": "^6.37.0",

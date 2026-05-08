@@ -25,9 +25,15 @@ export class PromptGenerateHandler {
     const client = this.aiClientFactory.get(event.provider);
     const systemPrompt = strategy.buildSystemPrompt(event);
 
-    const result = await this.executeWithRetry(() =>
-      client.generate(systemPrompt, 'Generate the optimized prompt variants now.'),
-    );
+    const result = await this.executeWithRetry(async () => {
+      const res = await client.generate(systemPrompt, 'Generate the optimized prompt variants now.');
+
+      if (res.generatedPrompts.length === 0) {
+        throw new Error(`Provider ${event.provider} returned 0 prompts, retrying`);
+      }
+
+      return res;
+    });
 
     const metadata = {
       tokenUsage: result.tokenUsage,
