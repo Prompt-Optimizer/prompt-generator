@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import type { PromptGenerateEvent } from '@prompt-optimizer/common-lib/events';
 
-import type { PromptStrategy } from '../interfaces';
 import { buildSystemPrompt } from '../base-system-prompt';
+import type { PromptStrategy } from '../interfaces';
 
 @Injectable()
 export class ParamBuilderStrategy implements PromptStrategy {

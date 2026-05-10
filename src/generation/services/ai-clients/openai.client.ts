@@ -41,16 +41,27 @@ export class OpenaiClient implements AiProviderClient {
 
   private buildResult(response: OpenAI.Chat.Completions.ChatCompletion, executionTimeMs: number): GenerationResult {
     const content = response.choices[0]?.message?.content ?? '[]';
-    const inputTokens = response.usage?.prompt_tokens ?? 0;
-    const cachedInputTokens = response.usage?.prompt_tokens_details?.cached_tokens ?? 0;
-    const outputTokens = response.usage?.completion_tokens ?? 0;
+    const tokens = this.extractTokenUsage(response.usage);
 
     return {
       generatedPrompts: this.parsePrompts(content),
       model: response.model,
-      tokenUsage: { input: inputTokens, output: outputTokens, cachedInput: cachedInputTokens },
-      cost: this.costService.calculateCost({ model: response.model, inputTokens, cachedInputTokens, outputTokens }),
+      tokenUsage: tokens,
+      cost: this.costService.calculateCost({
+        model: response.model,
+        inputTokens: tokens.input,
+        cachedInputTokens: tokens.cachedInput,
+        outputTokens: tokens.output,
+      }),
       executionTimeMs,
+    };
+  }
+
+  private extractTokenUsage(usage: OpenAI.Chat.Completions.ChatCompletion['usage']): GenerationResult['tokenUsage'] {
+    return {
+      input: usage?.prompt_tokens ?? 0,
+      output: usage?.completion_tokens ?? 0,
+      cachedInput: usage?.prompt_tokens_details?.cached_tokens ?? 0,
     };
   }
 

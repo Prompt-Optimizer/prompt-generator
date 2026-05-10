@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { AiProvider } from '@prompt-optimizer/common-lib/enums';
 
-import type { AiProviderClient } from './interfaces';
 import { AnthropicClient } from './anthropic.client';
 import { GeminiClient } from './gemini.client';
+import type { AiProviderClient } from './interfaces';
 import { OpenaiClient } from './openai.client';
 
 @Injectable()
