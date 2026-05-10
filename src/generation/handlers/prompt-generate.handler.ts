@@ -41,22 +41,37 @@ export class PromptGenerateHandler {
       executionTimeMs: result.executionTimeMs,
     };
 
+    let publishedCount = 0;
+
     for (const generatedPrompt of result.generatedPrompts) {
-      this.eventPublisher.publishPromptGenerated({
+      const promptId = uuidv4();
+      const basePayload = {
         runId: event.runId,
         userId: event.userId,
         timestamp: new Date().toISOString(),
-        promptId: uuidv4(),
+        promptId,
         generatedPrompt,
-        provider: event.provider,
         model: result.model,
         evaluation: event.evaluation,
         metadata,
-      });
+      };
+
+      if (event.evaluationModels?.length) {
+        for (const evaluationModel of event.evaluationModels) {
+          this.eventPublisher.publishPromptGenerated({ ...basePayload, evaluationModel });
+          publishedCount++;
+        }
+      } else {
+        const testsPerPrompt = event.testsPerPrompt ?? 1;
+        for (let i = 0; i < testsPerPrompt; i++) {
+          this.eventPublisher.publishPromptGenerated(basePayload);
+          publishedCount++;
+        }
+      }
     }
 
     this.logger.log(
-      `Published ${result.generatedPrompts.length} prompts for run=${event.runId} provider=${event.provider}`,
+      `Published ${publishedCount} evaluation events for ${result.generatedPrompts.length} prompts, run=${event.runId} provider=${event.provider}`,
     );
   }
 
