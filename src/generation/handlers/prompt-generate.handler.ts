@@ -35,9 +35,14 @@ export class PromptGenerateHandler {
       return res;
     });
 
+    const promptCount = result.generatedPrompts.length;
     const metadata = {
-      tokenUsage: result.tokenUsage,
-      cost: result.cost,
+      tokenUsage: {
+        input: Math.round(result.tokenUsage.input / promptCount),
+        output: Math.round(result.tokenUsage.output / promptCount),
+        cachedInput: Math.round(result.tokenUsage.cachedInput / promptCount),
+      },
+      cost: result.cost / promptCount,
       executionTimeMs: result.executionTimeMs,
     };
 
