@@ -35,7 +35,8 @@ export class PromptGenerateHandler {
       return res;
     });
 
-    const promptCount = result.generatedPrompts.length;
+    const prompts = result.generatedPrompts.slice(0, event.promptsPerProvider);
+    const promptCount = prompts.length;
     const metadata = {
       tokenUsage: {
         input: Math.round(result.tokenUsage.input / promptCount),
@@ -48,7 +49,7 @@ export class PromptGenerateHandler {
 
     let publishedCount = 0;
 
-    for (const generatedPrompt of result.generatedPrompts) {
+    for (const generatedPrompt of prompts) {
       const promptId = uuidv4();
       const basePayload = {
         runId: event.runId,
