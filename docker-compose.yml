@@ -3,9 +3,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: prompt-generator
+#    container_name: prompt-generator
+    deploy:
+      replicas: 3
     ports:
-      - "3003:3000"
+      - "3000"
     command: npm run start:debug
     volumes:
       - ./:/usr/src/app
