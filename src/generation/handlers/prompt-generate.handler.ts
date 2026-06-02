@@ -64,13 +64,13 @@ export class PromptGenerateHandler {
 
       if (event.evaluationModels?.length) {
         for (const evaluationModel of event.evaluationModels) {
-          this.eventPublisher.publishPromptGenerated({ ...basePayload, evaluationModel });
+          this.eventPublisher.publishPromptGenerated({ ...basePayload, testId: uuidv4(), evaluationModel });
           publishedCount++;
         }
       } else {
         const testsPerPrompt = event.testsPerPrompt ?? 1;
         for (let i = 0; i < testsPerPrompt; i++) {
-          this.eventPublisher.publishPromptGenerated(basePayload);
+          this.eventPublisher.publishPromptGenerated({ ...basePayload, testId: uuidv4() });
           publishedCount++;
         }
       }
